@@ -23,9 +23,10 @@ const Header = () => {
   const [offersOpen, setOffersOpen] = useState(false);
   const [addedIds, setAddedIds] = useState({});
   const searchRef = useRef(null);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const { user, logout } = useAuth();
   const { totalItems, addItem, subtotal } = useCart();
-  const { openQuickOrder, focusSearch } = useUI();
+  const { openQuickOrder } = useUI();
   const navigate = useNavigate();
   const location = useLocation();
   // The admin screens are a back office, not a shopfront: the shopping
@@ -39,6 +40,7 @@ const Header = () => {
   }, []);
 
   useEffect(() => {
+    setMobileSearchOpen(false);
     setMenuOpen(false);
     setShowDropdown(false);
     setSearchQuery('');
@@ -129,7 +131,7 @@ const Header = () => {
             <span className="topbar-sep" />
             <span className="topbar-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="15" height="15"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-              Since 2000, Trusted by Millions
+              Trusted by Millions
             </span>
           </div>
 
@@ -160,21 +162,17 @@ const Header = () => {
             <span className={`hamburger ${menuOpen ? 'open' : ''}`} />
           </button>
 
-          {/* Logo */}
-          <Link to="/" className="logo" aria-label="Avakaaya Foods home">
-            <img src="/avakaaya-logo.png" alt="Avakaaya Foods" className="logo-img" />
-          </Link>
-
-          {/* Brand wordmark */}
-          <Link to="/" className="brand-block" aria-label="Avakaaya Foods home">
-            <span className="brand-name">Avakaaya Foods</span>
-            <span className="brand-tagline">Authentic Telugu Pickles <span className="brand-dot">•</span> Sweets <span className="brand-dot">•</span> Snacks</span>
-            <span className="brand-since">Since 2000</span>
+          <Link to="/" className="mela-brand" aria-label="Avakaaya Foods home">
+            <img src="/images/branding/avakaaya-mela-logo-trimmed.png" alt="Avakaaya Foods" className="mela-brand-art" />
+            <span className="mela-brand-copy"><span className="mela-brand-name">avakaaya foods</span><span className="mela-brand-tagline">A taste of Telugu tradition</span><span className="mela-brand-since">PICKLES / SWEETS / SNACKS</span></span>
           </Link>
 
           {/* Search */}
-          <form className="header-search" onSubmit={handleSearch} ref={searchRef} role="search">
+          <form className={`header-search ${mobileSearchOpen ? 'header-search--mobile-open' : ''}`} onSubmit={handleSearch} ref={searchRef} role="search">
+            <button type="button" className="mobile-search-close" onClick={() => setMobileSearchOpen(false)} aria-label="Close search">?</button>
             <input
+              aria-label="Search products"
+              onKeyDown={e => { if (e.key === 'Escape') setMobileSearchOpen(false); }}
               type="text"
               className="header-search-input"
               placeholder="Search pickles, sweets, snacks…"
@@ -213,6 +211,8 @@ const Header = () => {
             )}
           </form>
 
+          <a className="mela-whatsapp" href={WA} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp orders: +91 91155 95959"><svg className="mela-whatsapp-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.5 7.8L3 21l1.7-4.5A9 9 0 1 1 21 11.5Z"/><path d="M8 7c0 5 4 9 9 9l1-3-3-1-1 1c-2-1-3-2-4-4l1-1-1-2-2 1Z"/></svg><span>WhatsApp orders</span><strong>+91 91155 95959</strong></a>
+          <div className="mela-mobile-numbers"><a href="tel:+919105299399" aria-label="Call 91052 99399"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m8 3 3 5-3 3a15 15 0 0 0 5 5l3-3 5 3c0 4-3 6-7 4C8 17 3 12 3 6c0-2 2-3 5-3Z"/></svg> 91052 99399</a><a href={WA} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 91155 95959"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.5 7.8L3 21l1.7-4.5A9 9 0 1 1 21 11.5Z"/><path d="M8 7c0 5 4 9 9 9l1-3-3-1-1 1c-2-1-3-2-4-4l1-1-1-2-2 1Z"/></svg> 91155 95959</a></div>
           {/* Contact pills */}
           <div className="header-contact">
             <div className="contact-item">
@@ -259,10 +259,8 @@ const Header = () => {
               <span className="action-label">Wishlist</span>
             </Link>
 
-            {/* No cart in the header. The cart already has two permanent homes
-                on screen — the floating side button, and the pill that appears
-                the moment there is something in it — and a third copy up here
-                was the one furthest from where people are looking. */}
+            <button className="mela-cart" onClick={() => setCartOpen(true)} aria-label={`Open cart, ${totalItems} items`}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M6 7h12l2 14H4L6 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Bag</span><b>{totalItems}</b></button>
+
           </div>
         </div>
       </header>
@@ -288,14 +286,15 @@ const Header = () => {
           covers the last row of every admin table. */}
       {!isAdminArea && (
       <nav className="bottom-toolbar" aria-label="Mobile navigation">
+        <button className="bottom-toolbar-item" onClick={() => { setMobileSearchOpen(true); setMenuOpen(false); setTimeout(() => searchRef.current?.querySelector('input')?.focus(), 0); }} aria-label="Search products" aria-expanded={mobileSearchOpen}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4-4"/></svg><span>Search</span></button>
         <Link to="/" className="bottom-toolbar-item" aria-label="Home">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="22" height="22"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4M3 9v11a2 2 0 0 0 2 2h4M3 9l9 7 9-7"/><path d="M9 22V12h6v10"/></svg>
           <span>Home</span>
         </Link>
-        <button className="bottom-toolbar-item" onClick={focusSearch} aria-label="Search products">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="22" height="22"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <span>Search</span>
-        </button>
+        <Link to="/store-locations" className="bottom-toolbar-item" aria-label="Store locations and directions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="22" height="22" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>Stores</span>
+        </Link>
 
         {/* Centre action: the fastest path to a repeat order. */}
         <button className="bottom-toolbar-item bottom-toolbar-item--fab" onClick={openQuickOrder} aria-label="Quick order">

@@ -1,0 +1,196 @@
+/* A unified Mela masthead, replacing the separate logo and wordmark plaques. */
+.site-header .header{background:#cc1922;border:0;color:#fff;box-shadow:none}
+.site-header .header-inner{min-height:128px;gap:32px;padding-top:14px;padding-bottom:14px}
+.mela-brand{display:flex;align-items:center;gap:18px;flex-shrink:0;text-decoration:none;color:#fff}
+.mela-brand-art{width:112px;height:95px;object-fit:contain;border:0;border-radius:0}
+.mela-brand-copy{display:flex;flex-direction:column;gap:6px}
+.mela-brand-name{font:600 30px/1.05 var(--font-display);color:#fff;letter-spacing:.01em}
+.mela-brand-tagline{font:12px/1.4 Arial,sans-serif;color:#fff1da}
+.mela-brand-since{font:8px/1.5 Arial,sans-serif;letter-spacing:2px;color:#ffdc62;margin-top:4px}
+.site-header .header-search{border:1px solid #fff3d8;background:#fff8e7;border-radius:6px;box-shadow:none;min-height:48px;padding-left:18px}
+.site-header .header-search-input{background:transparent;color:#221e20;font:14px Arial,sans-serif}
+.site-header .header-search-btn{background:#ffcd07;color:#7c1018;border-radius:4px;width:38px;height:38px}
+.site-header .header-actions{gap:24px}.site-header .action-btn,.site-header .action-label{color:#fff8e7}.site-header .action-btn:hover,.site-header .action-btn:hover .action-label{color:#ffcd07}
+.site-header .cart-badge{background:#ffcd07;color:#7c1018;border-color:#cc1922}
+.site-header .header-contact{display:none}.site-header .header-divider{display:none}
+.site-header .hamburger,.site-header .hamburger:before,.site-header .hamburger:after{background:#fff8e7}.site-header .hamburger.open{background:transparent}
+.topbar{background:#fff0c5;min-height:32px;font-size:10px;border-bottom:1px solid #ead9b7}.topbar .topbar-item{font-size:10px}.topbar .topbar-item:hover{color:#b31e20}
+@media(min-width:769px) and (max-width:1100px){.site-header .header-inner{gap:20px}.mela-brand-copy{display:none}.site-header .header-actions{gap:18px}}
+@media(max-width:768px){.site-header .header-inner{display:grid;grid-template-columns:36px 1fr auto;gap:10px 12px;padding:12px 16px 15px;min-height:0}.site-header .menu-toggle{order:unset;width:36px;height:40px}.mela-brand{justify-content:center;gap:10px;min-width:0}.mela-brand-art{width:72px;height:64px}.mela-brand-name{font-size:23px}.mela-brand-tagline{font-size:10px}.mela-brand-since{display:none}.mela-brand-copy{gap:4px}.site-header .header-actions{order:unset;margin:0;gap:10px}.site-header .header-search{order:unset;grid-column:1/-1;width:100%;margin:0;min-height:44px;padding:3px 4px 3px 14px}.site-header .header-search-input{font-size:16px;padding:8px 0}.site-header .header-contact{display:none}}
+@media(max-width:380px){.mela-brand-name{font-size:19px}.mela-brand-tagline{font-size:9px}.mela-brand-art{width:60px;height:56px}.mela-brand{gap:7px}}
+/* Modern compact masthead */
+.site-header .header-inner{min-height:110px;gap:40px;padding-top:12px;padding-bottom:12px}
+.mela-brand{gap:14px}.mela-brand-art{width:94px;height:80px}.mela-brand-copy{gap:5px}.mela-brand-name{font:600 23px/1.1 Arial,sans-serif;letter-spacing:-.8px}.mela-brand-tagline{font:11px/1.4 Arial,sans-serif;opacity:.8}.mela-brand-since{display:none}
+.site-header .header-search{border:1px solid #ffffff40;background:#ffffff12;border-radius:9px;min-height:48px;padding:5px 6px 5px 18px;max-width:540px;margin-left:auto}.site-header .header-search:focus-within{border-color:#ffcd07;background:#ffffff1c}.site-header .header-search-input{color:#fff;font-size:13px}.site-header .header-search-input::placeholder{color:#fff8e7b8}.site-header .header-search-btn{border-radius:6px;background:#ffcd07;color:#80161c;width:35px;height:35px}.site-header .search-dropdown{color:#221e20}
+.site-header .header-actions{gap:22px}.site-header .action-label{font-size:10px;font-weight:400;opacity:.85}.site-header .action-icon svg{width:21px;height:21px}.mela-cart{display:flex;align-items:center;gap:9px;border:1px solid #ffffff55;background:transparent;color:white;border-radius:8px;padding:12px 14px;white-space:nowrap;font:12px Arial,sans-serif;min-height:46px}.mela-cart b{background:#ffcd07;color:#78131a;border-radius:50%;min-width:21px;height:21px;display:grid;place-items:center;font-size:10px}.mela-cart:hover{background:#ffffff15}
+.mela-desktop-nav{background:#fffaf0;border-bottom:1px solid #e9dfcc}.mela-nav-inner{display:flex;align-items:center;gap:30px;min-height:49px;overflow-x:auto}.mela-nav-inner>a{white-space:nowrap;font:11px Arial,sans-serif;color:#514744;padding:17px 0 14px;border-bottom:3px solid transparent}.mela-nav-inner>a:first-child{font-weight:700;color:#b31e20}.mela-nav-inner>a.active{border-bottom-color:#b31e20;color:#b31e20}.mela-nav-inner>a:hover{color:#b31e20}.mela-nav-inner .mela-nav-gift{margin-left:auto;color:#b31e20}.mela-nav-inner span{margin-left:7px}.topbar{min-height:29px;background:#fff0c5}.site-header{box-shadow:0 5px 18px #221e2008}
+@media(min-width:769px) and (max-width:1100px){.site-header .header-inner{gap:22px}.mela-nav-inner{gap:22px}.mela-brand-copy{display:none}.mela-cart{padding:10px}.site-header .header-actions{gap:16px}}
+@media(max-width:768px){.site-header .header-inner{min-height:0;gap:10px;padding:10px 16px 14px}.mela-brand-art{width:66px;height:56px}.mela-brand-name{font-size:19px;letter-spacing:-.6px}.mela-brand-tagline{font-size:9px}.mela-brand{gap:8px}.site-header .header-actions .action-dropdown,.site-header .header-actions>a{display:none}.mela-cart{padding:8px;border:0;gap:4px}.mela-cart>span{display:none}.mela-cart b{min-width:18px;height:18px}.site-header .header-search{max-width:none;margin:0;border-radius:7px;background:#fff8e7;border-color:#fff8e7;min-height:44px}.site-header .header-search:focus-within{background:#fff8e7}.site-header .header-search-input{color:#221e20;font-size:16px}.site-header .header-search-input::placeholder{color:#756a61}.mela-desktop-nav{display:none}}
+@media(max-width:380px){.mela-brand-name{font-size:16px}.mela-brand-tagline{font-size:8px}.mela-brand-art{width:57px;height:49px}.site-header .header-inner{padding-left:10px;padding-right:10px;gap:6px}.mela-cart{padding:4px}}
+/* Lighter header: cream canvas with red reserved for the original logo. */
+.site-header .header{background:#fffaf2;color:#302923;border-bottom:1px solid #eee4d4}
+.mela-brand-art{border-radius:8px}
+.mela-brand-name{color:#302923}
+.mela-brand-tagline{color:#766b60;opacity:1}
+.site-header .header-search{background:#f2ecdf;border-color:#e8dece}
+.site-header .header-search:focus-within{background:#fff;border-color:#b31e20}
+.site-header .header-search-input{color:#302923}
+.site-header .header-search-input::placeholder{color:#887b6b}
+.site-header .header-search-btn{background:#ffcd07;color:#4c3820}
+.site-header .action-btn,.site-header .action-label{color:#51473e}
+.site-header .action-btn:hover,.site-header .action-btn:hover .action-label{color:#b31e20}
+.mela-cart{color:#302923;border-color:#dfd3c0;background:#fffaf2}
+.mela-cart:hover{background:#f2ecdf}
+.mela-cart b{background:#ffcd07;color:#4c3820}
+.site-header .hamburger,.site-header .hamburger:before,.site-header .hamburger:after{background:#51473e}
+.site-header .hamburger.open{background:transparent}
+.mela-desktop-nav{background:#fffaf2}
+.topbar{background:#f2ecdf}
+@media(max-width:768px){.site-header .header-search,.site-header .header-search:focus-within{background:#f2ecdf}.site-header .header-search-input{color:#302923}.mela-cart{background:transparent}.mela-brand-art{border-radius:5px}}
+/* Selected direction: charcoal, white, and restrained yellow accents. */
+.site-header .header{background:#242321;color:#fffaf2;border-bottom:1px solid #ffffff12}
+.mela-brand-name{color:#fffaf2}.mela-brand-tagline{color:#c4bfb5}
+.site-header .header-search{background:#343330;border-color:#4a4842}
+.site-header .header-search:focus-within{background:#343330;border-color:#ffcd07}
+.site-header .header-search-input{color:#fffaf2}
+.site-header .header-search-input::placeholder{color:#bdb7ac}
+.site-header .header-search-btn{background:#ffcd07;color:#242321}
+.site-header .action-btn,.site-header .action-label{color:#eee9df}
+.site-header .action-btn:hover,.site-header .action-btn:hover .action-label{color:#ffcd07}
+.mela-cart{background:#30302d;color:#fffaf2;border-color:#514e47}
+.mela-cart:hover{background:#3d3b36}.mela-cart b{background:#ffcd07;color:#242321}
+.mela-desktop-nav{background:#242321;border-bottom:1px solid #45423b}
+.mela-nav-inner>a{color:#d6d0c5}.mela-nav-inner>a:first-child,.mela-nav-inner .mela-nav-gift{color:#ffdc62}
+.mela-nav-inner>a:hover,.mela-nav-inner>a.active{color:#ffdc62}.mela-nav-inner>a.active{border-bottom-color:#ffcd07}
+.topbar{background:#191917;color:#c4bfb5;border-bottom:1px solid #ffffff0d}
+.topbar .topbar-item,.topbar .topbar-item--accent{color:#d6d0c5}.topbar .topbar-item:hover{color:#ffdc62}.topbar .topbar-item svg{color:#ffcd07}.topbar .topbar-sep{background:#ffffff26}
+.site-header .hamburger,.site-header .hamburger:before,.site-header .hamburger:after{background:#fffaf2}.site-header .hamburger.open{background:transparent}
+@media(max-width:768px){.site-header .header-search,.site-header .header-search:focus-within{background:#343330}.site-header .header-search-input{color:#fffaf2}.site-header .header-search-input::placeholder{color:#bdb7ac}.mela-cart{background:transparent}}
+/* Tonal red masthead: shaded burgundy instead of a flat bright red. */
+.site-header .header{background:linear-gradient(115deg,#47191e 0%,#70252c 52%,#91313a 100%);color:#fff7f3;border-bottom:1px solid #ffffff12}
+.mela-brand-name{color:#fff7f3}.mela-brand-tagline{color:#efd3d0}
+.site-header .header-search{background:#ffffff0d;border-color:#ffffff30}
+.site-header .header-search:focus-within{background:#ffffff16;border-color:#efb5ae}
+.site-header .header-search-input{color:#fff7f3}.site-header .header-search-input::placeholder{color:#e1bdb9}
+.site-header .header-search-btn{background:#f2d5d0;color:#70252c}
+.site-header .header-search-btn:hover{background:#ffe9e4;color:#47191e}
+.site-header .action-btn,.site-header .action-label{color:#fff0eb}.site-header .action-btn:hover,.site-header .action-btn:hover .action-label{color:#f2c4bd}
+.mela-cart{background:#ffffff08;border-color:#ffffff30;color:#fff7f3}.mela-cart:hover{background:#ffffff14}.mela-cart b{background:#efd0ca;color:#641f27}
+.mela-desktop-nav{background:linear-gradient(115deg,#40161b,#602027 60%,#762730);border-bottom:1px solid #ffffff15}
+.mela-nav-inner>a{color:#efd6d1}.mela-nav-inner>a:first-child,.mela-nav-inner .mela-nav-gift{color:#fff5f0}.mela-nav-inner>a:hover,.mela-nav-inner>a.active{color:#fff}.mela-nav-inner>a.active{border-bottom-color:#e9a69d}
+.topbar{background:#361419;color:#e2bcb7;border-bottom:1px solid #ffffff0a}.topbar .topbar-item,.topbar .topbar-item--accent{color:#e2bcb7}.topbar .topbar-item:hover{color:#fff4ee}.topbar .topbar-item svg{color:#e9a69d}.topbar .topbar-sep{background:#ffffff20}
+.site-header .hamburger,.site-header .hamburger:before,.site-header .hamburger:after{background:#fff0eb}.site-header .hamburger.open{background:transparent}
+@media(max-width:768px){.site-header .header-search,.site-header .header-search:focus-within{background:#ffffff12}.site-header .header-search-input{color:#fff7f3}.site-header .header-search-input::placeholder{color:#e1bdb9}.mela-cart{background:transparent}}
+/* Match the original PDF logo's red background. */
+.site-header .header{background:#cc1d26;border-bottom-color:#ffffff20}
+.mela-desktop-nav{background:#cc1d26;border-top:1px solid #ffffff18;border-bottom:1px solid #a91b23}
+.topbar{background:#b51b23}
+.mela-brand-art{border-radius:0}
+/* Shaded yellow utility strip. */
+.topbar{background:linear-gradient(100deg,#f4c53e 0%,#ffeaa0 48%,#f5cd52 100%);color:#50351e;border-bottom:1px solid #e7bd45}
+.topbar .topbar-item,.topbar .topbar-item--accent,.topbar .topbar-item--highlight{color:#50351e}
+.topbar .topbar-item:hover{color:#9c2025}
+.topbar .topbar-item svg,.topbar .topbar-item--highlight svg{color:#9c2025}
+.topbar .topbar-sep{background:#8d591c35}
+/* Restore the earlier soft yellow utility strip. */
+.topbar{background:#fff0c5;color:#221e20;border-bottom:1px solid #ead9b7}
+.topbar .topbar-item,.topbar .topbar-item--accent,.topbar .topbar-item--highlight{color:#221e20}
+.topbar .topbar-item svg,.topbar .topbar-item--highlight svg{color:#b31e20}
+.topbar .topbar-sep{background:#b31e2030}
+/* Golden yellow matching the reference ribbon. */
+.topbar{background:#ffcd07;color:#221e20;border-bottom:1px solid #edbd00}
+/* Category menu without a colored background. */
+.mela-desktop-nav{background:transparent;border-top:0;border-bottom:1px solid #ead9b7}
+.site-header{background:#fff8e7}
+.mela-nav-inner>a{color:#514744}
+.mela-nav-inner>a:first-child,.mela-nav-inner .mela-nav-gift,.mela-nav-inner>a:hover,.mela-nav-inner>a.active{color:#b31e20}
+.mela-nav-inner>a.active{border-bottom-color:#b31e20}
+/* White search field on the red masthead, on desktop and mobile. */
+.site-header .header-search,.site-header .header-search:focus-within{background:#fff;border-color:#fff}
+.site-header .header-search-input{color:#302923}
+.site-header .header-search-input::placeholder{color:#81766b}
+.mela-whatsapp{display:flex;flex-direction:column;gap:4px;flex-shrink:0;color:#fff7f3;padding-left:18px;border-left:1px solid #ffffff35}.mela-whatsapp span{font:10px Arial,sans-serif;opacity:.85}.mela-whatsapp strong{font:600 13px Arial,sans-serif;white-space:nowrap}.mela-whatsapp:hover{color:#ffcd07}@media(max-width:1100px) and (min-width:769px){.site-header .header-inner{gap:16px}.mela-whatsapp{padding-left:12px}}@media(max-width:768px){.mela-whatsapp{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;border:0;padding:3px 0 0;gap:10px}.mela-whatsapp span{font-size:10px}.mela-whatsapp strong{font-size:12px}}
+/* Neutral search focus; keep a visible keyboard indicator without green. */
+.site-header .header-search:focus-within{border-color:#e7d9cf;box-shadow:0 0 0 2px #ffffff40}
+.site-header .header-search-input:focus,.site-header .header-search-input:focus-visible{outline:none;box-shadow:none;border-color:transparent}
+.site-header .header-search-btn:focus-visible{outline:2px solid #70252c;outline-offset:1px}
+/* Lowercase italic wordmark. */
+.mela-brand-name{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:33px;line-height:1.05;letter-spacing:-.6px;text-transform:none}
+@media(max-width:768px){.mela-brand-name{font-size:27px;letter-spacing:-.5px}}
+@media(max-width:380px){.mela-brand-name{font-size:23px}}
+/* Serif tagline paired with the lowercase wordmark. */
+.mela-brand-tagline{font-family:'EB Garamond',Georgia,serif;font-size:15px;font-weight:400;font-style:italic;line-height:1.3;letter-spacing:.25px;color:#fff0e6}
+@media(max-width:768px){.mela-brand-tagline{font-size:12px;letter-spacing:.1px}}
+@media(max-width:380px){.mela-brand-tagline{font-size:11px}}
+/* Larger logo artwork while preserving the responsive masthead. */
+.mela-brand-art{width:130px;height:110px}
+.site-header .header-inner{min-height:138px}
+@media(min-width:769px) and (max-width:1100px){.mela-brand-art{width:115px;height:98px}}
+@media(max-width:768px){.mela-brand-art{width:88px;height:75px}.site-header .header-inner{min-height:0}}
+@media(max-width:380px){.mela-brand-art{width:72px;height:61px}}
+/* Compact mobile header, independent of the larger desktop branding. */
+@media(max-width:768px){
+ .site-header .header-inner{grid-template-columns:30px minmax(0,1fr) auto;padding:7px 12px 8px;gap:6px 8px;min-height:0}
+ .site-header .menu-toggle{width:30px;height:36px}
+ .mela-brand{gap:7px;justify-content:flex-start}
+ .mela-brand-art{width:58px;height:48px}
+ .mela-brand-copy{gap:2px}
+ .mela-brand-name{font-size:24px;line-height:1;letter-spacing:-.5px}
+ .mela-brand-tagline{font-size:10px;line-height:1.2;letter-spacing:0}
+ .site-header .header-actions{gap:0}
+ .mela-cart{padding:7px 3px;min-height:36px;gap:4px}
+ .mela-cart svg{width:19px;height:19px}
+ .mela-cart b{min-width:17px;height:17px;font-size:9px}
+ .site-header .header-search,.site-header .header-search:focus-within{min-height:36px;padding:2px 3px 2px 12px;border-radius:6px}
+ .site-header .header-search-input{font-size:16px;line-height:20px;padding:5px 0}
+ .site-header .header-search-btn{width:30px;height:30px;border-radius:4px}
+ .site-header .header-search-btn svg{width:17px;height:17px}
+ .mela-whatsapp{padding:0;gap:7px;line-height:1.1}
+ .mela-whatsapp span{font-size:9px}
+ .mela-whatsapp strong{font-size:10px}
+ .site-header .header-inner{row-gap:5px}
+ .af-home-shop{scroll-margin-top:120px}
+}
+@media(max-width:380px){
+ .site-header .header-inner{padding-left:9px;padding-right:9px;column-gap:6px}
+ .mela-brand-art{width:49px;height:41px}
+ .mela-brand-name{font-size:21px}
+ .mela-brand-tagline{font-size:9px}
+}
+.mela-whatsapp-icon{display:none}
+@media(max-width:768px){
+ .site-header .header-inner{grid-template-columns:28px minmax(0,1fr) 28px 35px;column-gap:7px;row-gap:7px;padding-top:6px;padding-bottom:7px}
+ .site-header .menu-toggle{grid-column:1;grid-row:1}
+ .mela-brand{grid-column:2;grid-row:1}
+ .mela-whatsapp{grid-column:3;grid-row:1;display:flex;justify-content:center;align-items:center;padding:0;min-height:36px;width:28px;border:0}
+ .mela-whatsapp-icon{display:block;width:21px;height:21px}
+ .mela-whatsapp>span,.mela-whatsapp>strong{display:none}
+ .site-header .header-actions{grid-column:4;grid-row:1;margin:0}
+ .mela-cart{padding:5px 0;border:0;min-height:36px;position:relative;width:35px;justify-content:center}
+ .mela-cart>span{display:none}.mela-cart b{position:absolute;top:0;right:-1px;min-width:15px;height:15px;font-size:8px}
+ .site-header .header-search{grid-column:1/-1;grid-row:2}
+}
+.mela-mobile-numbers{display:none}
+@media(max-width:768px){.mela-mobile-numbers{display:flex;grid-column:1/-1;grid-row:3;align-items:center;justify-content:space-between;gap:10px;padding:1px 2px 0}.mela-mobile-numbers a{color:#fff7f3;font:600 11px/1.3 Arial,sans-serif;white-space:nowrap;padding:2px 0}.mela-mobile-numbers span{font-size:9px;font-weight:400;color:#f3c7bf;margin-right:4px}}
+/* Keep mobile contact labels as readable as their numbers. */
+@media(max-width:768px){
+ .mela-mobile-numbers a{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:1.5;color:#fff;min-height:24px}
+ .mela-mobile-numbers a>span{display:inline!important;visibility:visible;opacity:1;color:#ffdc62;font:700 11px/1.5 Arial,sans-serif;margin:0}
+}
+.mobile-search-close{display:none}
+@media(max-width:768px){
+ .site-header .header-search{display:none}
+ .site-header .header-search.header-search--mobile-open{display:flex;position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;margin:0;z-index:1100;min-height:48px;padding:5px 6px 5px 12px;background:#fff;border:1px solid #e7d9cf;box-shadow:0 -6px 35px #30292330}
+ .header-search--mobile-open .mobile-search-close{display:flex;align-items:center;justify-content:center;width:30px;height:34px;flex-shrink:0;font-size:24px;color:#756a61;margin-right:6px}
+ .header-search--mobile-open .search-dropdown{top:auto;bottom:calc(100% + 8px);max-height:55vh;overflow-y:auto;border-radius:8px}
+ .mela-mobile-numbers{grid-row:2;padding-top:0}
+ .bottom-toolbar .bottom-toolbar-item{font-size:10px;letter-spacing:0}
+}
+@media(max-width:768px){
+ .site-header .header-inner{grid-template-columns:28px minmax(0,1fr) 35px}
+ .site-header .header-inner>.mela-whatsapp{display:none}
+ .site-header .header-actions{grid-column:3}
+ .mela-mobile-numbers{justify-content:space-around;gap:14px}
+ .mela-mobile-numbers a{gap:7px}
+ .mela-mobile-numbers svg{display:block;flex-shrink:0;color:#ffdc62}
+}

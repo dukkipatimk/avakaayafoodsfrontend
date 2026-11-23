@@ -18,7 +18,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              <img src="/avakaaya-logo.png" alt="Avakaaya Foods" className="footer-logo-img" />
+              <img src="/images/branding/avakaaya-mela-logo.png" alt="Avakaaya Foods" className="footer-logo-img" />
             </Link>
             <div className="footer-company">Avakaaya Foods Pvt Ltd</div>
             <address className="footer-address">

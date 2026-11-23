@@ -6,6 +6,7 @@ import Seo from '../components/Seo';
 import { SITE_URL, categoryPath, categorySeoFor, collectionApiFilters } from '../utils/seo';
 import { useCategories, customCategories, isCategoryOn } from '../utils/categories';
 import './Products.css';
+import { CATEGORIES as COLLECTIONS } from '../components/HomeDiscovery';
 
 const CATEGORIES = [
   { value: '', label: 'All Products' },
@@ -98,6 +99,8 @@ const Products = ({ collectionPage = false }) => {
         jsonLd={breadcrumbSchema ? [breadcrumbSchema] : []}
       />
       <div className="container">
+        <div className="catalog-editorial"><div><span className="catalog-eyebrow">THE AVAKAAYA PANTRY</span><h2>Find your<br /><em>flavour of home.</em></h2><p>From the first spoon of pickle to the last sweet bite.<br />Make room for your everyday favourites.</p></div><img src={COLLECTIONS.find(c => c.to.endsWith('/' + category))?.img || '/images/products/2024/10/Avakaaya-1-600x400.webp'} alt={categorySeo ? categorySeo.name : 'Traditional Telugu pickle'} /><span className="catalog-seal">A LITTLE<br />TELUGU<br /><i>on your table</i></span></div>
+        <nav className="catalog-collections" aria-label="Shop collections">{COLLECTIONS.map(c => <button key={c.label} onClick={() => setFilter('category',c.to.split('/').pop())} className={c.to.endsWith('/' + category) ? 'selected' : ''}><img src={c.img} alt=""/><span>{c.label}</span></button>)}</nav>
         <div className="products-page-header">
           <div>
             <h1>{categorySeo ? categorySeo.name : search ? `Search: "${search}"` : 'All Products'}</h1>
@@ -136,11 +139,9 @@ const Products = ({ collectionPage = false }) => {
               </button>
             )}
 
-            <h3 className="filters-title" style={{ marginTop: '32px' }}>Ships To</h3>
+            <h3 className="filters-title" style={{ marginTop: '32px' }}>Delivery destinations</h3>
             {['India', 'USA', 'UK', 'Singapore', 'Australia', 'Malaysia'].map(country => (
-              <label key={country} className="filter-checkbox">
-                <input type="checkbox" /> {country}
-              </label>
+              <span key={country} className="catalog-country">{country}</span>
             ))}
           </aside>
 

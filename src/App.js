@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import StoreCartDock from './components/StoreCartDock';
 import QuickOrderHost from './components/QuickOrderHost';
 import Home from './pages/Home';
+import StorefrontHome from './pages/StorefrontHome';
 import HomeV2 from './pages/HomeV2';   // the 2026 design, parked at /home-v2
 import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
@@ -48,6 +49,8 @@ import AnalyticsTracker from './components/AnalyticsTracker';
 import RouteSeo from './components/RouteSeo';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import './components/AdminWorkspace.css';
+import './StorefrontTheme.css';
+import './components/HeaderMela.css';
 
 // The footer is on every page, admin included. It was hidden on /admin alone,
 // which meant the orders screen ended in nothing while every other admin page
@@ -79,7 +82,9 @@ function App() {
           <Header />
           <main style={{ minHeight: '60vh' }}>
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route path="/" element={<StorefrontHome />} />
+              <Route path="/home-original" element={<Home />} />
+              <Route path="/design-preview" element={<Navigate to="/" replace />} />
               {/* The 2026 design, parked at /home2 until it is signed off.
                   /home-v2 was its first address and is in the wild, so it
                   forwards rather than 404s. */}
