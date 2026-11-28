@@ -1,6 +1,6 @@
 import { useCart } from '../context/CartContext';
 import '../components/CouponOffers.css';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import api from '../utils/api';
 import toast from 'react-hot-toast';
 import './OffersStrip.css';
@@ -29,10 +29,23 @@ const condition = (coupon) => {
 // answered. The homepage keeps a column for this strip and needs to know
 // whether to give that space back — it cannot tell that from a component that
 // renders nothing both while it is asking and when the answer is "none".
-const OffersStrip = ({ onLoaded, cartSubtotal }) => {
+const OffersStrip = ({ onLoaded, cartSubtotal, showAll = false }) => {
   const { appliedCoupon, couponLoading, setSelectedCouponCode, savings } = useCart();
   const [coupons, setCoupons] = useState([]);
   const [copied, setCopied] = useState(null);
+  // Homepage slider: which offer is showing, and whether it is paused (hover /
+  // keyboard focus). Visitors who ask for reduced motion only move it themselves.
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchX = useRef(null);
+  const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const homepage = cartSubtotal === undefined;
+
+  useEffect(() => {
+    if (!homepage || showAll || coupons.length < 2 || paused || reduceMotion) return undefined;
+    const timer = setInterval(() => setSlide((s) => (s + 1) % coupons.length), 4500);
+    return () => clearInterval(timer);
+  }, [homepage, showAll, coupons.length, paused, reduceMotion]);
 
   useEffect(() => {
     let cancelled = false;
@@ -42,7 +55,10 @@ const OffersStrip = ({ onLoaded, cartSubtotal }) => {
       if (onLoaded) onLoaded(list.length > 0);
     };
     api.get('/coupons/active')
-      .then((r) => report(cartSubtotal === undefined ? (r.data.coupons || []).slice(0, 3) : (r.data.coupons || [])))
+      .then(({ data }) => {
+        const activeCoupons = data.coupons || [];
+        report(homepage && !showAll ? activeCoupons.slice(0, 8) : activeCoupons);
+      })
       .catch(() => report([]));
     return () => { cancelled = true; };
     // Asked once per mount — a callback that changes identity must not refetch.
@@ -89,33 +105,78 @@ const OffersStrip = ({ onLoaded, cartSubtotal }) => {
     </section>
   );
 
-  return (
-    <section className="offers-strip" aria-label="Best offers for you">
-      <h2 className="offers-strip-heading">A little extra savings</h2>
+  const renderOffer = (coupon, index, slideProps) => (
+    <article
+      key={coupon.code}
+      className={`offers-slide offer-ticket--t${(index % 3) + 1}`}
+      {...slideProps}
+    >
+      <span className="offers-slide-value">{headline(coupon)}</span>
+      <span className="offers-slide-cond">{condition(coupon)} · applied at checkout</span>
+      <button
+        type="button"
+        className="offer-ticket-copy offers-slide-copy"
+        onClick={() => copy(coupon.code)}
+        aria-label={`Copy code ${coupon.code}`}
+        tabIndex={slideProps?.['aria-hidden'] ? -1 : 0}
+      >
+        <span className="offer-code-text">{coupon.code}</span><span aria-live="polite">{copied === coupon.code ? '✓ Copied' : 'Copy'}</span>
+      </button>
+    </article>
+  );
 
-      <div className="offers-strip-row">
-        {coupons.map((coupon, index) => (
-          <article key={coupon.code} className={`offer-ticket offer-ticket--t${(index % 3) + 1}`}>
-            <div className="offer-ticket-main">
-              <span className="offer-ticket-value">{headline(coupon)}</span>
-              <span className="offer-ticket-cond">{condition(coupon)}</span>
-              <button
-                className="offer-ticket-copy"
-                onClick={() => copy(coupon.code)}
-                aria-label={`Copy code ${coupon.code}`}
-              >
-                <span className="offer-code-text">{coupon.code}</span><span aria-live="polite">{copied === coupon.code ? '✓ Copied' : 'Copy'}</span>
-              </button>
-            </div>
-          </article>
-        ))}
+  if (showAll) return (
+    <section className="offers-single-row" aria-label="Available offers">
+      {coupons.map((coupon, index) => renderOffer(coupon, index))}
+    </section>
+  );
+
+  // Homepage: one offer at a time, sliding — no box around it.
+  const count = coupons.length;
+  const current = count ? slide % count : 0;
+  const go = (n) => setSlide(((n % count) + count) % count);
+  const onTouchEnd = (e) => {
+    if (touchX.current == null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+  };
+
+  return (
+    <section
+      className="offers-slider"
+      aria-label="Offers"
+      aria-roledescription="carousel"
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
+      onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }} onTouchEnd={onTouchEnd}
+    >
+      <div className="offers-slider-viewport">
+        <div className="offers-slider-track" style={{ transform: `translateX(-${current * 100}%)` }}>
+          {coupons.map((coupon, index) => renderOffer(coupon, index, {
+            'aria-roledescription': 'slide',
+            'aria-label': `${index + 1} of ${count}`,
+            'aria-hidden': index !== current,
+          }))}
+        </div>
       </div>
 
-      <ul className="offers-strip-notes">
-        <li>Applied at checkout</li>
-        <li>One code per order</li>
-        <li>Free shipping in India above ₹2,000</li>
-      </ul>
+      {count > 1 && (<>
+        <button type="button" className="offers-slider-arrow offers-slider-arrow--prev" onClick={() => go(current - 1)} aria-label="Previous offer">‹</button>
+        <button type="button" className="offers-slider-arrow offers-slider-arrow--next" onClick={() => go(current + 1)} aria-label="Next offer">›</button>
+        <div className="offers-slider-dots">
+          {coupons.map((coupon, index) => (
+            <button
+              key={coupon.code}
+              type="button"
+              className={`offers-slider-dot${index === current ? ' is-on' : ''}`}
+              onClick={() => go(index)}
+              aria-label={`Show offer ${index + 1}`}
+              aria-current={index === current}
+            />
+          ))}
+        </div>
+      </>)}
     </section>
   );
 };

@@ -145,6 +145,70 @@
   .offer-ticket-value { font-size: 1.15rem; }
 }
 
+/* ══ Homepage slider ══════════════════════════════════════════
+   One offer at a time across the full width, sliding — no box around it.
+   Slides reuse the ticket colourways (.offer-ticket--t1…t3) and copy button. */
+.offers-slider { position: relative; }
+.offers-slider-viewport { overflow: hidden; border-radius: 12px; }
+.offers-slider-track { display: flex; transition: transform .5s ease; }
+@media (prefers-reduced-motion: reduce) { .offers-slider-track { transition: none; } }
+
+.offers-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 14px 52px;              /* room for the arrows */
+  font-family: var(--font-ui);
+  text-align: center;
+}
+.offers-slide-value { font-size: 1.35rem; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.offers-slide-cond { font-size: .82rem; color: var(--text-mid, #5a5344); }
+.offers-slide-copy { margin: 0; padding: 7px 14px; font-size: .7rem; }
+.offers-slide-copy .offer-code-text { margin-right: 6px; }
+
+.offer-ticket--t1 .offers-slide-value { color: #a3161b; }
+.offer-ticket--t2 .offers-slide-value { color: #1c4a0e; }
+.offer-ticket--t3 .offers-slide-value { color: #4a2b86; }
+
+.offers-slider-arrow {
+  position: absolute;
+  top: calc(50% - 10px);
+  transform: translateY(-50%);
+  width: 32px; height: 32px;
+  border: none; border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+  font-size: 1.3rem; line-height: 1;
+  color: var(--text-dark, #2b2418);
+  cursor: pointer;
+}
+.offers-slider-arrow--prev { left: 8px; }
+.offers-slider-arrow--next { right: 8px; }
+
+.offers-slider-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.offers-slider-dot {
+  width: 7px; height: 7px; padding: 0;
+  border: none; border-radius: 999px;
+  background: rgba(0, 0, 0, .2);
+  cursor: pointer;
+  transition: width .25s ease, background .25s ease;
+}
+.offers-slider-dot.is-on { width: 20px; background: var(--red-chili, #c0392b); }
+
+@media (max-width: 768px) {
+  .offers-slide { padding: 10px 40px; gap: 4px 10px; }
+  .offers-slide-value { font-size: 1.05rem; }
+  .offers-slide-cond { font-size: .7rem; flex-basis: 100%; order: 3; }
+  .offers-slide-copy { padding: 5px 10px; font-size: .64rem; }
+  .offers-slider-arrow { width: 26px; height: 26px; font-size: 1.1rem; }
+  .offers-slider-arrow--prev { left: 6px; }
+  .offers-slider-arrow--next { right: 6px; }
+}
+
 /* ── Phones: coupons as small tickets ───────────────────────────────────────
    At 96px tall each, three live coupons ate most of a phone screen before the
    catalogue began. The same information, laid along one line instead of

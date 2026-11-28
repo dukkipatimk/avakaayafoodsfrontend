@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../components/HomeDiscovery';
 import './StorefrontHome.css';
 import api from '../utils/api';
+import OffersStrip from '../components/OffersStrip';
 import ProductCard from '../components/ProductCard';
 import { useCart } from '../context/CartContext';
 import { collectionApiFilters } from '../utils/seo';
@@ -39,6 +40,7 @@ export default function StorefrontHome() {
       </div>
     </section>
     <div className="af-ribbon"><span>Rooted in Telugu tradition</span><b>✳</b><span>Made for everyday cravings</span><b>✳</b><Link to="/shipping-info">A taste of home, delivered →</Link></div>
+    <OffersStrip showAll />
     <section className="af-favourites af-home-shop" id="shop-home" aria-label="Shop from the homepage">
       <div className="af-section-heading"><div><span className="af-eyebrow">YOUR PANTRY STARTS HERE</span><h2>Pick. Add. Enjoy.</h2><p>Choose your size and add your favourites straight to your cart.</p></div><Link className="af-shop-cart" to="/cart">View cart ({itemCount})</Link></div>
       <div className="af-shop-tabs" role="group" aria-label="Filter products by category"><button className={!category ? 'active' : ''} onClick={() => setCategory('')}>Popular picks</button>{visibleCategories.map(c => { const value = c.to.split('/').pop(); return <button key={value} className={category === value ? 'active' : ''} onClick={() => setCategory(value)}>{c.label}</button>; })}</div>
