@@ -29,7 +29,7 @@ export default function StorefrontHome() {
     return () => { active = false; };
   }, [category, retry]);
   return <div className="af-design">
-    <div className="af-intro-line"><span>AVAKAAYA FOODS / THE GOOD FOOD EDIT</span><span>Rooted in tradition. Made for your table.</span></div>
+    <div className="af-intro-line"><span>AVAKAAYA FOODS / A TASTE OF TELUGU TRADITION</span><span>Rooted in tradition. Made for your table.</span></div>
     <section className="af-hero">
       <div className="af-hero-copy"><span className="af-eyebrow">THE TELUGU PANTRY</span><h1>A little spice.<br />A lot of <em>home.</em></h1><p>Bold pickles. Comforting podis. Sweets to share and snacks to savour. Bring your favourite Telugu flavours to the table.</p><div className="af-actions"><a className="af-button" href="#shop-home">Shop your favourites <span>+</span></a><Link to="/about">Meet Avakaaya →</Link></div><div className="af-footnote">PICKLES · PODIS · SWEETS · SNACKS</div></div>
       <div className="af-hero-spread" aria-label="Explore our Telugu pantry">

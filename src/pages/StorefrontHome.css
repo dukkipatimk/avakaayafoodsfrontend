@@ -2,6 +2,20 @@
 
 .af-hero{background:linear-gradient(115deg,#fff8e7 55%,#ffedb2)}.af-eyebrow{color:#54974c}.af-ribbon{background:#ffcd07;color:#221e20}.af-ribbon b{color:#b31e20}.af-caption{border-bottom:3px solid #ffcd07}.af-category h3>span{color:#b31e20}.af-gift .af-button{background:#54974c}.af-stamp{color:#221e20}
 
+.af-intro-line > span:first-child {
+  color: #896000;
+  font-weight: 700;
+}
+
+.af-hero-spread .af-spread-tile > div {
+  color: #ffe5a3;
+  text-shadow: 0 1px 3px #24150c;
+}
+
+.af-hero-spread .af-spread-tile strong {
+  color: #ffda77;
+}
+
 .af-design > .offers-single-row {
   display: flex;
   gap: 14px;

@@ -194,3 +194,29 @@
  .mela-mobile-numbers a{gap:7px}
  .mela-mobile-numbers svg{display:block;flex-shrink:0;color:#ffdc62}
 }
+
+.site-header .header {
+  --header-gold: #ffeab0;
+  --header-gold-accent: #ffda77;
+  color: var(--header-gold);
+}
+
+.site-header .header .mela-brand-name {
+  color: var(--header-gold-accent);
+}
+
+.site-header .header .mela-brand-tagline,
+.site-header .header .action-btn,
+.site-header .header .action-label,
+.site-header .header .mela-cart,
+.site-header .header .mela-whatsapp,
+.site-header .header .mela-mobile-numbers a {
+  color: var(--header-gold);
+}
+
+.site-header .header .action-btn:hover,
+.site-header .header .action-btn:hover .action-label,
+.site-header .header .mela-whatsapp:hover,
+.site-header .header .mela-mobile-numbers a > span {
+  color: var(--header-gold-accent);
+}
