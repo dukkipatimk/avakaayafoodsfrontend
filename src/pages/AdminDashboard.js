@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import api from '../utils/api';
 import InteraktTest from '../components/InteraktTest';
+import OrderAlerts from '../components/OrderAlerts';
 import AdminTabs from '../components/AdminTabs';
 import { useAuth } from '../context/AuthContext';
 import useAdminStats from '../hooks/useAdminStats';
@@ -639,6 +640,7 @@ const AdminDashboard = () => {
   const searchInput = useRef(null);
   const [ordersError, setOrdersError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
+  const [arrival, signalArrival] = React.useReducer(count => count + 1, 0);
   const ordersRequest = useRef(0);
 
   const togglePayMethod = async (key) => {
@@ -692,7 +694,7 @@ const AdminDashboard = () => {
       .finally(() => { if (request === ordersRequest.current) setLoading(false); });
     return () => { ordersRequest.current += 1; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [refreshKey]);
+  }, [refreshKey, arrival]);
 
   useEffect(() => { setPage(1); setSelectedIds([]); }, [search, priority, dateRange, statusFilter, pageSize, sort, refreshKey]);
   useEffect(() => {
@@ -774,6 +776,7 @@ const AdminDashboard = () => {
     <div className="admin-page orders-workspace">
       <div className="container">
         <AdminTabs />
+        <OrderAlerts key={user?.id} userId={user?.id} onArrival={signalArrival} />
         {isAdmin && <InteraktTest />}
 
 
