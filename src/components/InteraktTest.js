@@ -60,7 +60,7 @@ export function CartTest({ items }) {
 
 export default function InteraktTest() {
   const config = usePrivateTests();
-  const [kind, setKind] = useState('confirmed');
+  const [kind, setKind] = useState('team');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
 
@@ -88,8 +88,7 @@ export default function InteraktTest() {
         <div>
           <select aria-label="Interakt test type" value={kind} disabled={busy}
             onChange={e => { setKind(e.target.value); setMessage(''); }}>
-            <option value="confirmed">Order confirmation</option>
-            <option value="team">New order alert</option>
+            <option value="team">New order alert (staff)</option>
             <option value="shipped">Shipping update</option>
             <option value="started">Checkout started</option>
             <option value="completed">Checkout completed</option>
