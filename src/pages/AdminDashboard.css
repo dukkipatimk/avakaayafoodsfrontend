@@ -933,3 +933,13 @@
   .orders-workspace .orders-status-toolbar .order-tab { min-height: 46px; padding: 10px 14px; gap: 10px; }
   .orders-pagination { gap: 6px; flex-wrap: wrap; }
 }
+
+.orders-workspace .interakt-test { margin: 12px 0; font-size: 14px; }
+.interakt-test summary { cursor: pointer; font-weight: 600; }
+.interakt-test[open] { padding: 14px; border: 1px solid #ddd; border-radius: 10px; background: white; }
+.interakt-test p { margin: 10px 0 0; line-height: 1.5; }
+.interakt-test p:empty { display: none; }
+.interakt-test > div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.interakt-test select, .interakt-test button { max-width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; }
+.interakt-test button { background: #265039; color: white; cursor: pointer; }
+.interakt-test button:disabled { opacity: .6; cursor: wait; }

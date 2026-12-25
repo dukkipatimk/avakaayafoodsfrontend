@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { trackEvent } from '../utils/tracking';
 import OffersStrip from '../components/OffersStrip';
+import { CartTest } from '../components/InteraktTest';
 import './Cart.css';
 
 function parseWeightGrams(weight) {
@@ -162,6 +163,7 @@ const Cart = () => {
               });
               navigate('/checkout');
             }}>Proceed to Checkout</button>
+            <CartTest items={items} />
             <Link to="/products" className="continue-shopping">Continue Shopping</Link>
           </div>
         </div>

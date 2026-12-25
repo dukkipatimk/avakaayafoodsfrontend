@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import api from '../utils/api';
+import InteraktTest from '../components/InteraktTest';
 import AdminTabs from '../components/AdminTabs';
 import { useAuth } from '../context/AuthContext';
 import useAdminStats from '../hooks/useAdminStats';
@@ -773,6 +774,7 @@ const AdminDashboard = () => {
     <div className="admin-page orders-workspace">
       <div className="container">
         <AdminTabs />
+        {isAdmin && <InteraktTest />}
 
 
         {/* Orders, products and customers are counted on the menu items they
